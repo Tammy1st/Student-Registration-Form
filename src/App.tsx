@@ -22,8 +22,8 @@ const App = () => {
     const newErrors = {}
     if (!formData.name.trim())
       newErrors.name = "Name is required."
-    if (!formData.email.includes("@"))
-      newErrors.email = "Enter a valid email."
+    if (!formData.email.includes("@") || !formData.email.includes(".")) {
+      newErrors.email = "Email must contain @ and a dot (.)";}
     if (!formData.course)
       newErrors.course = "Please select a course.";
     return newErrors
